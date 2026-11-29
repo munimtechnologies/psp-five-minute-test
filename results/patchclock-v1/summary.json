@@ -1,0 +1,78 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "patchclock-v1",
+ "id": "7f38f829fc5e",
+ "field": "science",
+ "run": "20261125T181538Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-11-29T04:36:18.531150+00:00",
+ "finished_at": "2026-11-29T05:05:36.971540+00:00",
+ "duration_seconds": 1758,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 300.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q \"numpy>=1.26,<3\" \"cdflib>=1.3,<2\"",
+   "exit": 0,
+   "seconds": 5
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_fetch.py > /out/pins_patchclock.txt 2>&1; rc=$?; cat /out/pins_patchclock.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && G=https://raw.githubusercontent.com/munimtechnologies/psp-five-minute-test && curl -fsSL --retry 3 -o p5min.py $G/a025a506d2092e982e82e87c2c27e4f2a477fa98/psp5min/p5min.py && curl -fsSL --retry 3 -o psp5alf.py $G/f13f8d6dc800c9f5cf3212094a95d05a0e3dd2b0/alfven/psp5alf.py && printf '%s  %s\\n' 310727b815768e4937f606d72814db4d4bcf9106aa9a9b2fe8f1fea6351d05a4 p5min.py 6fc3e1fb0cd04bde5ec75",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest -v test_patchclock > /out/tests.txt 2>&1; rc=$?; cat /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python patchclock.py --data-dir /data --out-dir /out --budget-s 12000 > /out/run.txt 2>&1; rc=$?; grep -E '^PCLK_(VERSION|PERIHELIA|HG|ENC|FIT|ROBUST|MODELFREE|INJ|GRADES|BUDGET)|^P5MIN_(TIMECHECK|WARN)|^PALF_WARN' /out/run.txt | head -n 260; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 446
+  }
+ ],
+ "out_files": [
+  "blocks.csv",
+  "cells.csv",
+  "compile.txt",
+  "pins_patchclock.txt",
+  "results.json",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 9,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] l tau_in=5.0 theta_in=inf seed=11 tau_fit=4.790533279665558 theta_fit=2000.0000000000002 pass=True\nPCLK_INJ: S2_temporal tau_in=5.0 theta_in=inf seed=12 tau_fit=4.790533279665558 theta_fit=2000.0000000000002 pass=True\nPCLK_INJ: S3_mixed tau_in=5.0 theta_in=5.0 seed=11 tau_fit=5.446810800137022 theta_fit=4.560040633823262 pass=True\nPCLK_INJ: S3_mixed tau_in=5.0 theta_in=5.0 seed=12 tau_fit=4.213329587839904 theta_fit=6.051391960094936 pass=True\nPCLK_INJ: S4_long tau_in=36.0 theta_in=7.5 seed=11 tau_fit=42.48906204919684 theta_fit=8.030486479239762 pass=True\nPCLK_INJ: S4_long tau_in=36.0 theta_in=7.5 seed=12 tau_fit=28.906922555589993 theta_fit=6.051391960094936 pass=True\nPCLK_INJ: S5_spatial_mapnoise tau_in=inf theta_in=5.0 seed=11 tau_fit=80.73638243498645 theta_fit=8.030486479239762 pass=False\nPCLK_INJ: S5_spatial_mapnoise tau_in=inf theta_in=5.0 seed=12 tau_fit=62.452874059794574 theta_fit=10.65683953683954 pass=False\nPCLK_GRADES: {\"G0\": \"PASS\", \"G1\": \"PASS\", \"S4_long_recovered\": true, \"H1\": \"NONE\", \"H2\": \"SHORT\", \"VERDICT\": \"TRANSIENT BURSTS\", \"H1_if_ungated\": \"NONE\", \"H2_if_ungated\": \"SHORT\", \"G0_detail\": {\"encounters_ge_min\": 27, \"new_E22plus_ge_min\": 6, \"numbering_ok\": true}}\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261125T181538Z-science\\patchclock)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-psp-2min-e1-e27, kept for later jobs)"
+ },
+ "note": ""
+}

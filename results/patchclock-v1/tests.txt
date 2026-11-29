@@ -1,0 +1,16 @@
+test_block_activity (test_patchclock.TestPatchclock.test_block_activity) ... ok
+test_cell_sums (test_patchclock.TestPatchclock.test_cell_sums) ... ok
+test_efold_time (test_patchclock.TestPatchclock.test_efold_time) ... ok
+test_fit_recovers_model (test_patchclock.TestPatchclock.test_fit_recovers_model) ... ok
+test_grades (test_patchclock.TestPatchclock.test_grades) ... ok
+test_injection_spatial (test_patchclock.TestPatchclock.test_injection_spatial) ... ok
+test_injection_temporal (test_patchclock.TestPatchclock.test_injection_temporal) ... ok
+test_interp_gapped (test_patchclock.TestPatchclock.test_interp_gapped) ... ok
+test_ou_noise (test_patchclock.TestPatchclock.test_ou_noise) ... ok
+test_prep_positions_rotating_frame (test_patchclock.TestPatchclock.test_prep_positions_rotating_frame) ... ok
+test_window_median_v_and_footpoint (test_patchclock.TestPatchclock.test_window_median_v_and_footpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.563s
+
+OK

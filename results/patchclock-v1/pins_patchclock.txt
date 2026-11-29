@@ -1,0 +1,4 @@
+PIN patchclock.py commit=1ede6866ca blob=baa3cc16783c7e62ce7efe9c8ff7812ccc39bffe want=baa3cc16783c7e62ce7efe9c8ff7812ccc39bffe OK
+PIN test_patchclock.py commit=1ede6866ca blob=a93722d3ff6e9e8fa56517b14c0dc539fdd7ddf0 want=a93722d3ff6e9e8fa56517b14c0dc539fdd7ddf0 OK
+PIN PREREG-PATCH-v0.1.md commit=8913a2d507 blob=ce060d8375928972f51400c89bb24bfb4d397f0e want=ce060d8375928972f51400c89bb24bfb4d397f0e OK
+PIN_RESULT rc=0
