@@ -1,0 +1,25 @@
+===== setup-01-pip: pip install -q "numpy>=1.26,<3" "cdflib>=1.3,<2"
+
+===== run-01-python: python pin_fetch2.py && python -m py_compile patchclock.py p5min.py psp5alf.py patchclock2.py test_patchclock2.py && sha256sum patchclock.py p5min.py psp5alf.py patchclock2.py test_patchclock2.py && O
+test_00_import (test_patchclock2.TestImport.test_00_import) ... ok
+test_boot_m2_runs (test_patchclock2.TestPatchclock2.test_boot_m2_runs) ... ok
+test_chunk_draws (test_patchclock2.TestPatchclock2.test_chunk_draws) ... ok
+test_fit_m2_recovers_grid_truth (test_patchclock2.TestPatchclock2.test_fit_m2_recovers_grid_truth) ... ok
+test_fit_m2_sign_rules (test_patchclock2.TestPatchclock2.test_fit_m2_sign_rules) ... ok
+test_fit_m2_two_lifetimes_order (test_patchclock2.TestPatchclock2.test_fit_m2_two_lifetimes_order) ... ok
+test_frozen_models_and_wmse (test_patchclock2.TestPatchclock2.test_frozen_models_and_wmse) ... ok
+test_g1_pass_and_g0 (test_patchclock2.TestPatchclock2.test_g1_pass_and_g0) ... ok
+test_g1_style_injection_recovers_two_lifetimes (test_patchclock2.TestPatchclock2.test_g1_style_injection_recovers_two_lifetimes) ... ok
+test_grade_hm_and_verdict (test_patchclock2.TestPatchclock2.test_grade_hm_and_verdict) ... ok
+test_grade_hx (test_patchclock2.TestPatchclock2.test_grade_hx) ... ok
+test_hx_injection_spatial_vs_temporal (test_patchclock2.TestPatchclock2.test_hx_injection_spatial_vs_temporal) ... ok
+test_hx_sums_and_stat (test_patchclock2.TestPatchclock2.test_hx_sums_and_stat) ... ok
+test_nnls_small (test_patchclock2.TestPatchclock2.test_nnls_small) ... ok
+test_pair_sums_match_v01_and_chunks (test_patchclock2.TestPatchclock2.test_pair_sums_match_v01_and_chunks) ... ok
+test_rbin_of (test_patchclock2.TestPatchclock2.test_rbin_of) ... ok
+test_zscore_bins (test_patchclock2.TestPatchclock2.test_zscore_bins) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.887s
+
+OK

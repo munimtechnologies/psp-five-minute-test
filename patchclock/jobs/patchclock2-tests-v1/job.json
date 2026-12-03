@@ -1,0 +1,34 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261129T073416Z-science\\compete\\patchclock2-tests\\job.json",
+ "normalized": {
+  "id": "0c37f2b6d480",
+  "name": "patchclock2-tests-v1",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261129T073416Z-science\\compete\\patchclock2-tests\\job.json",
+  "run": "20261129T073416Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261129T073416Z-science\\patchclock2",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q \"numpy>=1.26,<3\" \"cdflib>=1.3,<2\"",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-python",
+    "cmd": "python pin_fetch2.py && python -m py_compile patchclock.py p5min.py psp5alf.py patchclock2.py test_patchclock2.py && sha256sum patchclock.py p5min.py psp5alf.py patchclock2.py test_patchclock2.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -c \"import test_patchclock2 as t,unittest,sys;r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(t));print('PCLK2_TESTS ran=%d fail=%d err=%d skip=%d expected_ran=17' % (r.testsRun,len(r.failures),len(r.errors),len(r.skipped)));sys.exit(0 if r.wasSuccessful() else 1)\"",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "patchclock2-tests",
+  "cpu": 1,
+  "memory_gb": 1,
+  "timeout_minutes": 30.0
+ }
+}

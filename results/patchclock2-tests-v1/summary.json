@@ -1,0 +1,50 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "patchclock2-tests-v1",
+ "id": "0c37f2b6d480",
+ "field": "science",
+ "run": "20261129T073416Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "tango",
+ "image": "python:3.12",
+ "started_at": "2026-12-03T18:10:43.770273+00:00",
+ "finished_at": "2026-12-03T18:13:23.173200+00:00",
+ "duration_seconds": 159,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 30.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q \"numpy>=1.26,<3\" \"cdflib>=1.3,<2\"",
+   "exit": 0,
+   "seconds": 4
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python pin_fetch2.py && python -m py_compile patchclock.py p5min.py psp5alf.py patchclock2.py test_patchclock2.py && sha256sum patchclock.py p5min.py psp5alf.py patchclock2.py test_patchclock2.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -c \"import test_patchclock2 as t,unittest,sys;r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule",
+   "exit": 0,
+   "seconds": 4
+  }
+ ],
+ "out_files": [],
+ "out_files_total": 0,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-01-python stderr] times_order (test_patchclock2.TestPatchclock2.test_fit_m2_two_lifetimes_order) ... ok\ntest_frozen_models_and_wmse (test_patchclock2.TestPatchclock2.test_frozen_models_and_wmse) ... ok\ntest_g1_pass_and_g0 (test_patchclock2.TestPatchclock2.test_g1_pass_and_g0) ... ok\ntest_g1_style_injection_recovers_two_lifetimes (test_patchclock2.TestPatchclock2.test_g1_style_injection_recovers_two_lifetimes) ... ok\ntest_grade_hm_and_verdict (test_patchclock2.TestPatchclock2.test_grade_hm_and_verdict) ... ok\ntest_grade_hx (test_patchclock2.TestPatchclock2.test_grade_hx) ... ok\ntest_hx_injection_spatial_vs_temporal (test_patchclock2.TestPatchclock2.test_hx_injection_spatial_vs_temporal) ... ok\ntest_hx_sums_and_stat (test_patchclock2.TestPatchclock2.test_hx_sums_and_stat) ... ok\ntest_nnls_small (test_patchclock2.TestPatchclock2.test_nnls_small) ... ok\ntest_pair_sums_match_v01_and_chunks (test_patchclock2.TestPatchclock2.test_pair_sums_match_v01_and_chunks) ... ok\ntest_rbin_of (test_patchclock2.TestPatchclock2.test_rbin_of) ... ok\ntest_zscore_bins (test_patchclock2.TestPatchclock2.test_zscore_bins) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 2.887s\n\nOK\n[run-01-python stdout] PIN patchclock.py commit=1ede6866ca blob=baa3cc16783c7e62ce7efe9c8ff7812ccc39bffe want=baa3cc16783c7e62ce7efe9c8ff7812ccc39bffe OK\nPIN p5min.py commit=a025a506d2 sha256=310727b815768e4937f606d72814db4d4bcf9106aa9a9b2fe8f1fea6351d05a4 want=310727b815768e4937f606d72814db4d4bcf9106aa9a9b2fe8f1fea6351d05a4 OK\nPIN psp5alf.py commit=f13f8d6dc8 sha256=6fc3e1fb0cd04bde5ec75eec7aee87ebae444469b5dfa84d76b2252e80dac18d want=6fc3e1fb0cd04bde5ec75eec7aee87ebae444469b5dfa84d76b2252e80dac18d OK\nPIN_RESULT rc=0\n5dbdd54c3234bdabb956a3bf7dda388df3bbe7e7b76b55b7bd59477a9d406454  patchclock.py\n310727b815768e4937f606d72814db4d4bcf9106aa9a9b2fe8f1fea6351d05a4  p5min.py\n6fc3e1fb0cd04bde5ec75eec7aee87ebae444469b5dfa84d76b2252e80dac18d  psp5alf.py\n4e23af30505ef27c7fbfc165b44775a252f768cb4445a3be044b90f44ade745a  patchclock2.py\nf31fde8b33d8cb8b41aeb8f5079110271b3472d3e868d5db25e97349e18206d8  test_patchclock2.py\nPCLK2_TESTS ran=17 fail=0 err=0 skip=0 expected_ran=17\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261129T073416Z-science\\patchclock2)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-patchclock2-tests, kept for later jobs)"
+ },
+ "note": ""
+}
